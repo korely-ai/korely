@@ -213,8 +213,10 @@ def test_the_clouds_429_names_the_months_quota_and_the_agent_cap():
             assert code not in own, (path, method, code)
     queries = cloud_paths["/v1/memories/search"]["post"]["responses"]["429"]["description"]
     writes = cloud_paths["/v1/memories"]["post"]["responses"]["429"]["description"]
-    assert "queries of the month" in queries and "top-up" not in queries
-    assert "writes of the month" in writes and "top-up" in writes
+    # 1.0.44: the account's own monthly period, whose end is `resets_at`.
+    assert "queries of the account's monthly period" in queries and "top-up" not in queries
+    assert "writes of the account's monthly period" in writes and "top-up" in writes
+    assert all("`resets_at`, the end of that period" in said for said in (queries, writes))
     # 1.0.27: the body says what the account may still take (`left`), and a
     # batch, counted whole, fits with `left` writes or fewer.
     batch = cloud_paths["/v1/batch"]["post"]["responses"]["429"]["description"]

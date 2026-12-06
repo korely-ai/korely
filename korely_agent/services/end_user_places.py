@@ -1094,8 +1094,8 @@ _CORE_NOT_AN_END_USER: Dict[str, str] = {
                             "order's or subscription's ids, amounts, times and our checkout's "
                             "metadata (billing.refilable), never a customer's details",
     "hosted_signups": "the network a sign-up came from, counted",
-    "hosted_topups": "a top-up's order id, month and currency",
-    "hosted_usage_months": "a month's label",
+    "hosted_topups": "a top-up's order id, the start of its usage period and its currency",
+    "hosted_usage_months": "the start of a usage period",
     # Columns of the tables a place covers in part.
     "agent_api_keys.key_hash": "the key's hash",
     "agent_api_keys.previous_key_hash": "the hash of the secret a rotation replaced",

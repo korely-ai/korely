@@ -698,7 +698,7 @@ def reclassify_relations(tenant_id: str | None = None, apply: bool = False) -> i
         changes = 0
         for t, project_id, end_user_id, where in _vocabularies(db, tenants):
             try:
-                with llm_usage.attributed(t.id, stage=llm_usage.PREDICATES):
+                with llm_usage.attributed(t.id, stage=llm_usage.OPERATOR):
                     r = predicates.reclassify(db, t.id, apply=apply, project_id=project_id,
                                               end_user_id=end_user_id)
             except RuntimeError as e:
@@ -782,7 +782,7 @@ def review_vocabulary(tenant_id: str | None = None, apply: bool = False, votes: 
         moved = 0
         for t, project_id, end_user_id, where in _vocabularies(db, tenants):
             try:
-                with llm_usage.attributed(t.id, stage=llm_usage.PREDICATES):
+                with llm_usage.attributed(t.id, stage=llm_usage.OPERATOR):
                     r = predicates.review_variants(db, t.id, apply=apply, votes=votes,
                                                    project_id=project_id, end_user_id=end_user_id)
             except RuntimeError as e:

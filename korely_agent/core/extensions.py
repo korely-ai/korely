@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import importlib
 from types import ModuleType
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Container, Optional
 from uuid import UUID
 
 CLOUD_PACKAGE = "korely_agent.hosted"
@@ -311,18 +311,22 @@ class Part:
         an account it serves (main._mount_routes)."""
         return ()
 
-    def accounts(self) -> Optional[frozenset]:
-        """Mounted. The accounts this part is served to, as ids (UUID), or
-        None, the default: every account the mode serves. A part served to
-        a list is one nobody else may tell exists: its routes match only a
-        caller it serves (main._mount_routes), and every schema one per
-        server (the API's document, the MCP's tools for a caller it does not
-        serve) is the core's without it."""
+    def accounts(self) -> Optional[Container]:
+        """Mounted. The accounts this part is served to, or None, the
+        default: every account the mode serves. Not None, a container of
+        account ids (UUID) that `in` asks: a frozenset of them, or one whose
+        `in` reads the account's state in the store at each ask, so that a
+        change of that state serves the account from its next request on,
+        with no restart. A part not served to every account is one nobody
+        else may tell exists: its routes match only a caller it serves
+        (main._mount_routes), and every schema one per server (the API's
+        document, the MCP's tools for a caller it does not serve) is the
+        core's without it."""
         return None
 
     def serves(self, tenant_id) -> bool:
         """Whether this part is served to the account `tenant_id`
-        (`served`), by `accounts`."""
+        (`served`), by `accounts`: the one place that decides it."""
         listed = self.accounts()
         if listed is None:
             return True
@@ -462,14 +466,14 @@ def served(tenant_id) -> tuple:
 
 
 #: Where main._ThePartsCallers leaves, in a request's scope, the names of the
-#: parts served to a list of accounts that serve its caller.
+#: parts served not to every account (Part.accounts) that serve its caller.
 SERVED = "korely.parts_served"
 #: Where `PartRoutes.matches` leaves the route of the part that matched.
 _ITS_ROUTE = "korely.parts_route"
 
 
 class PartRoutes:
-    """The routes of a part served to a list of accounts
+    """The routes of a part served not to every account
     (core/extensions.Part.accounts), as one entry of the app's routes:
     they match a request only when the part serves its caller (`SERVED`,
     which main._ThePartsCallers writes before the routing). For any other

@@ -120,8 +120,9 @@ ALLOWED = {
         "with_deadlines (checked below)",
     ("db/base.py", "sqlalchemy.orm.sessionmaker"):
         (2, "the sessionmakers of those two engines"),
-    ("hosted/api_identity.py", "threading.Lock"):
-        "the sign-ins per network this hour: held around a dict",
+    ("hosted/per_window.py", "threading.Lock"):
+        "the counts of a door that answers anyone (the sign-ins per network, an "
+        "account's emails) in the clock's window: held around a dict",
     ("hosted/firebase.py", "threading.Lock"):
         (2, "the certificates' cache, held around a dict; and the single flight of "
             "their download, held for one fetch at most (CERTS_TIMEOUT_SECONDS), "

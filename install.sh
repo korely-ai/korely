@@ -65,7 +65,7 @@ umask 077
 # and RELEASE_SHA256 at the tag (scripts/release.sh), and
 # scripts/check_the_version.py holds both: the copy on main, which is what the
 # line above downloads, installs the newest release.
-THIS_RELEASE="1.0.41"
+THIS_RELEASE="1.0.44"
 MIN_RELEASE="1.0.9"
 # The files downloaded, and their sha256 at THIS_RELEASE's tag, one
 # `sha256  path` a line. Empty in a checkout between the first release of
@@ -84,7 +84,7 @@ ffb3d6ed7f6edb0fd86bf3b8e4375dc63c45cdb35a382f2cbae45f10458050c7  deploy/backup.
 # stamped after that by `scripts/stamp_installer.py digest` (the last step
 # release.sh prints). Until then the image is pulled by its tag, with a
 # warning.
-THIS_IMAGE_DIGEST="sha256:b5ca0e102624a3b952b95f19683560959feaf2bc55fea9fff7a05f6fccb0b516"
+THIS_IMAGE_DIGEST=""
 
 # The public repository, owner/name, the one name the three addresses below
 # are made of. The image is the one its CI pushes, ghcr.io/<owner>/<repository>
@@ -802,7 +802,7 @@ start_stack() {
       *) say "Warning: $image is pulled by its tag: this script carries no digest of it yet." ;;
     esac
     if ! docker image inspect "$image" >/dev/null 2>&1 </dev/null; then
-      step "Pulling $image (about 2.5 GB, once)"
+      step "Pulling $image (about 0.7 GB to download, 2.4 GB on disk, once)"
       docker pull "$image" </dev/null >&2 \
         || die "could not pull $image. A release whose image is not published yet installs with --build."
     fi

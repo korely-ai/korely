@@ -145,6 +145,10 @@ function AppRoutes({ cloud }: { cloud: CloudScreen | null }) {
           own makes its accounts on the machine: there /signup is an
           address no route has, which leads to the sign-in. */}
       {cloud && <Route path="/signup" element={<cloud.LoginPage />} />}
+      {/* The page an account email's link opens, outside RequireAuth: the
+          link is the proof, and a person who cannot sign in yet (an
+          address to verify, a password forgotten) must reach it. */}
+      {cloud && <Route path={cloud.actionPath} element={<cloud.ActionPage />} />}
       <Route element={<RequireAuth />}>
         {/* On the hosted service only the superadmin reaches it from
             Settings, to set the service's models; nobody is sent there. */}

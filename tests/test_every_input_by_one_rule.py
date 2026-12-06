@@ -303,9 +303,11 @@ _HAND_READ_BODIES = {
     ("korely_agent/hosted/acceptance.py", "part_polar_events"),
     ("korely_agent/hosted/acceptance.py", "part_close"),
     ("korely_agent/hosted/acceptance.py", "_account_id"),
-    # Google's public keys and its sign-in errors:
+    # Google's public keys, its sign-in errors, and the link of an
+    # account's email the Identity Toolkit makes:
     ("korely_agent/hosted/firebase.py", "fetch_certs"),
     ("korely_agent/hosted/firebase.py", "_error_code"),
+    ("korely_agent/hosted/firebase.py", "email_action_link"),
     # GitHub's answer about a person's addresses:
     ("korely_agent/hosted/github.py", "vouches_for"),
     # Polar's API:

@@ -65,8 +65,9 @@ class Ceiling(NamedTuple):
     (core/extensions.rate_limits) gives one for a window it lowered for a
     reason the caller can remove, as the hosted trial's minute (the reads of
     an account whose key no login has adopted yet, hosted/quotas.py): the
-    429 said only "20/min" and not why, nor that a sign-in lifts it (finding
-    P10 of 25 Nov 2026). A plain number is a Ceiling without one.
+    429 said only "20/min", not why nor that a sign-in lifts it, so the
+    caller could not tell a ceiling it can remove from one it must wait
+    out. A plain number is a Ceiling without one.
 
     `sliding`: the window counts the last minute (hour, day) back from now,
     to the second, as it slides (`in_the_last`), not the clock's minute. The

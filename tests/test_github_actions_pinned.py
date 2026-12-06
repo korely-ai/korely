@@ -1,5 +1,4 @@
-"""The workflows run third-party actions by commit, and Dependabot watches
-them (audit of 17 Oct 2026).
+"""The workflows run third-party actions by commit (audit of 17 Oct 2026).
 
 A tag such as `@v4` can be moved onto other code by whoever controls the
 action's repository, and image.yml runs it with the token that publishes the
@@ -29,10 +28,3 @@ def test_every_action_is_pinned_to_a_commit():
             assert re.fullmatch(r"\s+#\s+v\d+(\.\d+)*\s*", rest), (
                 f"{wf.name}:{n}: the tag the commit stands for goes in a comment")
     assert seen
-
-
-def test_dependabot_watches_the_actions_and_both_dependency_files():
-    config = (ROOT / ".github" / "dependabot.yml").read_text()
-    for ecosystem, directory in (("github-actions", "/"), ("pip", "/requirements"), ("npm", "/dashboard")):
-        assert re.search(rf"package-ecosystem:\s*{ecosystem}\s*\n\s*directory:\s*{directory}\s*\n",
-                         config), f"Dependabot does not watch {ecosystem} in {directory}"

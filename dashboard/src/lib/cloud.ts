@@ -23,11 +23,16 @@ export interface CloudScreen {
   LoginPage: ComponentType;
   PlanPage: ComponentType;
   AccountPage: ComponentType;
-  /** This month's use against the plan, in the sidebar. */
+  /** The page an account email's link opens (verify the address, a new
+   *  password, a change of the address undone), at `actionPath`: open to
+   *  anybody, signed in or not. */
+  ActionPage: ComponentType;
+  actionPath: string;
+  /** The current period's use against the plan, in the sidebar. */
   SidebarUsage: ComponentType;
   /** The named agents each plan holds, on the Agents page. */
   AgentCaps: ComponentType;
-  /** This month's writes, for the home page's card. */
+  /** The current period's writes, for the home page's card. */
   useWritesThisMonth(): { value: string; sub?: string };
   /** The parts of the product the server serves the signed-in account
    *  (GET /hosted/account `parts`); none until it is known. */

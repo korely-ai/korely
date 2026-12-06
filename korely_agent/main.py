@@ -1361,7 +1361,7 @@ def _mount_routes(app: FastAPI, mcp_door: dict) -> None:
 
     A part's routes: those of a part served to every account where they
     were, the core's routes they take the place of left out; those of a part
-    served to a list (core/extensions.Part.accounts) as one gated entry
+    served not to every account (core/extensions.Part.accounts not None) as one gated entry
     (`extensions.PartRoutes`), followed by the core's routes they take the place of,
     which answer every caller the part does not serve, as an install
     without the part, and are the ones the API's document shows."""

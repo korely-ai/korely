@@ -37,7 +37,7 @@ import { useMode } from "@/contexts/ModeContext";
 import { useProjectScope } from "@/contexts/ProjectContext";
 import { cloud } from "@/lib/cloud";
 
-// This month's writes on the Cloud (hosted/usage.tsx); a build without the
+// The current period's writes on the Cloud (hosted/usage.tsx); a build without the
 // Cloud's pieces never shows the card. Chosen once, so the hooks run in the
 // same order on every render.
 const useWritesThisMonth: () => { value: string; sub?: string } =
@@ -63,7 +63,7 @@ export function HomePage() {
   const scope = useProjectScope();
 
   // On the hosted service the model's spend is the service's own cost, and
-  // the card shows this month's writes against the plan instead.
+  // the card shows the period's writes against the plan instead.
   const { hosted } = useMode();
   const writes = useWritesThisMonth();
 
@@ -128,7 +128,7 @@ export function HomePage() {
       <ProjectScopeBanner
         oneProjectNote={
           hosted
-            ? "Writes this month is your plan's count, every project together."
+            ? "Writes this period is your plan's count, every project together, until it starts again."
             : "Model calls here are the whole account's; Model usage has them project by project."
         }
       />
@@ -175,7 +175,7 @@ export function HomePage() {
         {hosted ? (
           <StatCard
             icon={<PlusCircle className="h-4 w-4" />}
-            label="Writes this month"
+            label="Writes this period"
             value={writes.value}
             sub={writes.sub}
             to="/usage"

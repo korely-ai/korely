@@ -65,6 +65,8 @@ LOCKS_NOT_QUEUES = {
         "command over the install, never a worker's queue",
     ("hosted/billing.py", "_in_order"): "locks one account's billing rows in id order",
     ("hosted/billing.py", "hold_account"): "locks one account's row while its plan is decided",
+    ("hosted/quotas.py", "carry_usage"): "locks one account's usage row while its period's start "
+        "moves (billing.set_period), under the account's own lock",
     ("hosted/claim.py", "_still_live"): "locks the key presented until its adoption commits",
     ("hosted/claim.py", "_hold_the_account"): "locks the adopted account's row until it commits",
     ("hosted/closing.py", "_erase"): "locks the account's row it is about to delete",

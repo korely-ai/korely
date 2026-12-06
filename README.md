@@ -30,7 +30,7 @@ at any moment in the past. It runs on your servers, with your Postgres and your
 model key.
 
 <p align="center">
-  <a href="#one-memory-every-agent">One memory</a> ·
+  <a href="#a-memory-that-lasts-from-one-session-to-the-next">Between sessions</a> ·
   <a href="#why-korely">Why Korely</a> ·
   <a href="#what-is-in-this-repository">What is open</a> ·
   <a href="#quick-start">Quick start</a> ·
@@ -42,15 +42,21 @@ model key.
   <a href="#honest-limits">Limits</a>
 </p>
 
-## One memory, every agent
+## A memory that lasts from one session to the next
 
-![One memory, every agent: Claude Code, Cursor, ChatGPT, Gemini CLI, Codex and Hermes connect over MCP, and your app with the Python or JavaScript SDK or REST, to one Korely Agent, one memory with dates in your Postgres. What one agent saves, every other one can read.](docs/assets/shared-memory.svg)
+![Monday, session 1: the user tells the agent that customer 4821 moved to the Basic plan on 20 June, and the agent saves it to Korely. The session ends and what the agent had in its context is gone. Korely keeps the facts with their dates in your Postgres: Priority Support plan from 15 March to 20 June 2026, closed and kept; Basic plan from 20 June 2026, true today. A week later, session 2 starts with no memory of its own, reads Korely, and answers: Basic since 20 June, Priority Support before.](docs/assets/between-sessions.svg)
 
-Any agent that speaks MCP, and your own code, reads and writes the same memory.
-Here Claude Code saves, and Gemini CLI, which never saw that conversation,
-answers from Korely's dated facts:
+When a session ends, your agent forgets what it learned. With Korely it saves
+what matters as it goes, and the next session, tomorrow or in a month, reads it
+back: what is true now, and what was true before.
 
-[![Two terminals. Top, Claude Code: the user says customer 4821 has been on the Priority Support plan since 15 March 2026, then that they moved to the Basic plan on 20 June 2026; Claude Code saves both to Korely. Bottom, Gemini CLI, a different agent: asked what plan customer 4821 is on, since when, and what it was before, it calls korely_get_facts and answers Basic since 20 June 2026, Priority Support from 15 March to 20 June 2026. The wait while Korely writes the facts is shortened, and a badge says by how much.](docs/assets/shared-memory.gif)](docs/assets/shared-memory.mp4)
+Here Claude Code saves two facts in one session. Then a new session starts,
+with no memory of its own, and answers from Korely, about today and about April:
+
+[![Claude Code using Korely as its memory over MCP. In a first session the user says customer 4821 has been on the Priority Support plan since 15 March 2026, then that they moved to the Basic plan on 20 June 2026; each time the agent saves it to Korely and confirms. The user starts a new Claude Code session, which has no memory of its own. Asked what plan customer 4821 is on, the agent reads Korely and answers Basic; asked about April, it answers Priority Support. The agent's thinking time is sped up, and a badge says by how much.](docs/assets/agent-memory.gif)](docs/assets/agent-memory.mp4)
+
+Your agent connects over MCP; your own code uses the Python or JavaScript SDK
+or the REST API.
 
 ---
 
@@ -194,11 +200,9 @@ at you. Was the bot wrong, or right at the time?
 
 ![Customer 4821 on a timeline: the Priority Support plan from 15 March 2026, closed on 20 June 2026 and not deleted; the Basic plan from 20 June 2026, still open. A read as of 1 April 2026 returns Priority Support plan, a read today returns Basic plan. A second clock, known_as_of, reads what the store knew on a date.](docs/assets/facts-with-dates.svg)
 
-Claude Code, in a new session with no memory of its own, asked about today and about April:
-
-[![Claude Code using Korely as its memory over MCP. In a first session the user says customer 4821 has been on the Priority Support plan since 15 March 2026, then that they moved to the Basic plan on 20 June 2026; each time the agent saves it to Korely and confirms. The user starts a new Claude Code session, which has no memory of its own. Asked what plan customer 4821 is on, the agent reads Korely and answers Basic; asked about April, it answers Priority Support. The agent's thinking time is sped up, and a badge says by how much.](docs/assets/agent-memory.gif)](docs/assets/agent-memory.mp4)
-
-The same history in the dashboard, with the clock dragged back to 1 April:
+The recording [at the top](#a-memory-that-lasts-from-one-session-to-the-next)
+is this story, read back by a new Claude Code session. The same history in the
+dashboard, with the clock dragged back to 1 April:
 
 [![A 30-second tour: customer c4821 moved from the Priority Support plan to the Basic plan on 20 June 2026. The facts page shows the old plan ended on 2026-06-20, closed rather than overwritten; on the memory graph the clock is dragged back, and as of 1 April 2026 the store answers Priority Support plan.](docs/assets/demo.gif)](docs/assets/demo.mp4)
 

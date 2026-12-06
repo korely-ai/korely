@@ -203,7 +203,36 @@ const whoReadsWhat = (() => {
   return { title: "Who reads what: projects are walls", elements: els };
 })();
 
+// 6. A memory that lasts from one session to the next --------------------------
+// The README's top section and its recording (docs/assets/agent-memory.gif):
+// one session saves, a new one with no memory of its own reads Korely.
+const betweenSessions = (() => {
+  const W = 1140;
+  const els = [
+    words("title", 0, 0, W, 60, "A memory that lasts from one session to the next", 38),
+    box("s1", 0, 110, 320, 150, C.agent,
+        "Session 1, Monday\n\"Customer 4821 moved\nto the Basic plan\non 20 June\"", { size: 22 }),
+    arrow("s1-end-a", [[160, 264], [160, 326]], { dashed: true, color: C.no }),
+    box("s1-end", 0, 330, 320, 90, { stroke: C.no, fill: "transparent" },
+        "the session ends:\nits context is gone", { size: 20, dashed: true, color: C.no }),
+    arrow("saves", [[324, 185], [406, 185]], { label: "saves" }),
+    box("korely", 410, 90, 320, 330, { stroke: C.korely.stroke, fill: "transparent" }, null, { strokeWidth: 3 }),
+    words("korely-name", 410, 98, 320, 44, "Korely", 32),
+    words("korely-what", 410, 140, 320, 40, "facts with dates, in Postgres", 18, { color: C.note }),
+    box("priority", 430, 195, 280, 95, C.closed, "Priority Support plan\n15 Mar to 20 Jun 2026\nclosed, kept", { size: 20 }),
+    box("basic", 430, 305, 280, 95, C.korely, "Basic plan\nsince 20 Jun 2026\ntrue today", { size: 20 }),
+    arrow("reads", [[734, 185], [816, 185]], { label: "reads" }),
+    box("s2", 820, 110, 320, 150, C.agent,
+        "Session 2, a week later\nno memory of its own\n\"What plan is\ncustomer 4821 on?\"", { size: 22 }),
+    arrow("s2-a", [[980, 264], [980, 326]], {}),
+    box("s2-answer", 820, 330, 320, 90, C.agent, "\"Basic since 20 June;\nPriority Support before\"", { size: 22 }),
+    words("caption", 0, 450, W, 50, "What the agent saves stays in Korely, for every session after.", 28),
+  ];
+  return { title: "A memory that lasts from one session to the next", elements: els };
+})();
+
 export const scenes = {
+  "between-sessions": betweenSessions,
   "shared-memory": sharedMemory,
   "facts-with-dates": factsWithDates,
   "what-runs": whatRuns,

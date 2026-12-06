@@ -126,8 +126,8 @@ WHOLE_TABLE_TEXT_COLUMNS = {
     "hosted_polar_subscriptions": {"customer_id", "subscription_id"},
     "hosted_polar_unfiled": {"data", "event_id", "product_id", "type"},
     "hosted_signups": {"network"},
-    "hosted_topups": {"currency", "month", "order_id"},
-    "hosted_usage_months": {"month"},
+    "hosted_topups": {"currency", "order_id"},
+    "hosted_usage_months": set(),
 }
 
 

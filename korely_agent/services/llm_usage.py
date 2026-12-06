@@ -47,7 +47,8 @@ EMBEDDING = "embedding"
 # holds?", in a column of their own beside the vocabulary's.
 OBJECTS = "objects"
 # A run an operator started from the shell on an account's data (`manage
-# review-subjects`, `review-objects`): recorded under the account it read, so
+# review-subjects`, `review-objects`, `reclassify-relations`,
+# `review-vocabulary`): recorded under the account it read, so
 # the service's ceilings count it (hosted/spending.py), in a stage of its own,
 # so the account's report never reads it as the account's own use. The stage
 # holds for every call the run makes: the judge, the vocabulary and the

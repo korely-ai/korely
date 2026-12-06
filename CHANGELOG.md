@@ -6,6 +6,86 @@ and what the store will answer differently.
 
 Korely Agent's public history starts at 1.0.2; the releases before it were private.
 
+## 1.0.44
+
+On an install of one's own nothing changes but the README: every other change
+of this release is the Cloud's, below.
+
+1.0.43 and 1.0.42 were not published in this repository: what they changed
+is part of this release, in the sections that end this entry, newest first.
+
+### Before and after upgrading
+
+- **Before and after: nothing to do on an install of one's own.** No answer
+  of its API changes and no setting is new there. One migration runs
+  (`f2c8b6d4a1e9`): it changes only the Cloud's own tables
+  (`hosted_accounts`, `hosted_usage_months`, `hosted_topups`), which are
+  empty on an install of one's own, so it changes no row there.
+
+### Security
+
+- Who can read or write what does not change on an install of one's own.
+
+### README: a memory that lasts from one session to the next
+
+- **Before and after: nothing to do.** The README's top section now shows
+  what Korely is for: an agent saves as it goes, and a new session, with no
+  memory of its own, reads it back. It has a new diagram
+  (`docs/assets/between-sessions.svg`, drawn from
+  `docs/assets/diagrams/between-sessions.excalidraw` by
+  `scripts/make_diagrams.sh`) and the new-session recording, which was further
+  down. The diagram and recording of several agents sharing one memory are no
+  longer on the README (the files stay in `docs/assets`). The README also
+  carries the badge of the MCP server's Glama listing.
+
+### What 1.0.43 brought
+
+On an install of one's own nothing changes: every change of this release is
+the Cloud's, below.
+
+#### Before and after upgrading
+
+- **Before and after: nothing to do on an install of one's own.** No answer
+  of its API changes, no setting is new there, and no migration of its own
+  tables runs.
+
+#### Security
+
+- Who can read or write what does not change on an install of one's own:
+  no code it runs changes.
+
+### What 1.0.42 brought
+
+The operator's vocabulary runs from the shell (`manage reclassify-relations`
+and `review-vocabulary`) are recorded under the stage `operator`, as the
+other review runs are. The 1.0.8 entry says where its changes were
+published. On the Cloud, a budget notification from Google pulls its brake
+only once the budget is spent, the links of the account emails can open
+a page of the dashboard, and the Cloud sends those emails itself, in
+Korely's words.
+
+#### Before and after upgrading
+
+- **After: `manage reclassify-relations` and `manage review-vocabulary`
+  record their model calls under the stage `operator`**, as `review-subjects`
+  and `review-objects` do since 1.0.41: on an install of one's own the Model
+  usage page lists them under `operator`, where up to 1.0.41 they were
+  `predicates`; on the Cloud the Plan page's "Model use by project" leaves
+  them out, where up to 1.0.41 it counted them as the account's use (tested
+  through the command, with `--apply`): the two runs 1.0.41 still counted
+  are now out of the account's use, like the other two. Rows written before
+  the upgrade keep their stage. Nothing to do before.
+- **The 1.0.8 entry now starts by saying that 1.0.8 was not published in
+  the public repository and that its changes are part of 1.0.9.** No answer
+  of the API changes; nothing to do.
+
+#### Security
+
+- Who can read or write what does not change. The two commands still run
+  only from the operator's shell, on the accounts named; only the stage
+  their calls are recorded under changes, and the rows still hold counts
+  and the model's name, never the text of a memory or a fact.
+
 ## 1.0.41
 
 Every rule of the engine that depends on the model now goes to the whole
@@ -25,10 +105,6 @@ fact only against the facts of the same `agent_id`, as Mem0 does. It is a
 product decision (26 Nov 2026), not a result of a paper: its
 sources are Mem0's documentation and a commit of Mem0's code (cited in
 `memory_core/owner.py`).
-
-1.0.40, 1.0.39 and 1.0.38 were not published in this repository: what they
-changed is part of this release, in the sections that end this entry, newest
-first.
 
 ### Before and after upgrading
 
@@ -221,7 +297,7 @@ first.
   "a fainter line is a closed fact (in 3D, a thinner one)". Nothing to do
   before or after upgrading; no answer of the API changes.
 
-### What 1.0.40 brought
+## 1.0.40
 
 The background workers take the accounts in turn and no longer wait for an
 account's erasure; a fact posted with a relation of one or two letters is
@@ -246,7 +322,7 @@ burst of memories gets its vectors pass after pass; an inline extraction
 cut by a restart goes back to the queue at the next drain, and a drain no
 longer extracts a memory another drain took since.
 
-#### Before and after upgrading
+### Before and after upgrading
 
 - **Before: nothing to do by hand.** No new setting. memory_core goes
   from 6.21.2 to 6.27.0: 6.21.3 and 6.21.4 (patches: its reaper skips
@@ -461,7 +537,7 @@ longer extracts a memory another drain took since.
   changes when that `install.sh` lacks the sha256 of one of them; the copy
   kept for the way back holds the files the folder had.
 
-#### What is different
+### What is different
 
 - **One turn between accounts for every worker.** The webhook round, the
   facts drain, the batch worker and each queue of the vector drain take the
@@ -713,7 +789,7 @@ longer extracts a memory another drain took since.
   the dry reading before a deploy stopped there, because the migration asked
   the database for its lock timeout and opened a savepoint.
 
-#### Security
+### Security
 
 - Who can read or write what does not change. The purge deletes only keys
   revoked longer ago than the trail is kept, and never one with a batch job
@@ -787,7 +863,7 @@ longer extracts a memory another drain took since.
 - **Refused settings are not printed**, so a key pasted on the wrong line
   of `.env` does not reach the container's log (above).
 
-#### Limits
+### Limits
 
 - Not measured on a real install with many accounts: the turns and the
   skipped rows are proven by tests that drive the rounds by hand, with
@@ -810,14 +886,14 @@ longer extracts a memory another drain took since.
   Gemini model through OpenRouter): asking it for less changes what the
   writer writes, and needs a measure with the real model first.
 
-### What 1.0.39 brought
+## 1.0.39
 
 A project archived from the dashboard can be brought back from it, an
 archived project takes no webhook, and comments and a test made true; on
 the Cloud, a restore keeps the merge of an init account. Nothing in the
 database or a setting changes.
 
-#### Before and after upgrading
+### Before and after upgrading
 
 - **Nothing to do.** No migration, no new setting, no row rewritten; memory_core
   is unchanged.
@@ -836,7 +912,7 @@ database or a setting changes.
   was made, on a project the screen does not offer. Unarchive the project
   first, or choose another. Endpoints made before stay as they are.
 
-#### What is different
+### What is different
 
 - **Comments only:** `services/context.py` and `services/context_experiments.py`
   said that a memory whose facts are all superseded is left out of the block,
@@ -857,7 +933,7 @@ database or a setting changes.
   1.0.37 it said "Store some memories first" with no way to learn how.
   Nothing of it changes in 1.0.39.
 
-#### Security
+### Security
 
 - No change to who can read or write what; an archived project takes no
   webhook, as it takes no key. Unarchive is the route of
@@ -865,18 +941,18 @@ database or a setting changes.
   trial's 429 names no key and no account, only the step that ends the
   trial.
 
-### What 1.0.38 brought
+## 1.0.38
 
 An answer the writer cuts at its ceiling of output tokens no longer leaves
 a memory without facts at its first try.
 
-#### Before and after upgrading
+### Before and after upgrading
 
 - **Nothing to do.** No migration, no new setting, no route answers
   differently, and memory_core is not touched. Memories already in `error`
   stay there: `manage reextract` puts them back in the queue, as before.
 
-#### What is different
+### What is different
 
 - **A cut answer is asked again with twice the room.** When the provider
   says that an answer of the write (the extraction, the relation
@@ -911,14 +987,14 @@ a memory without facts at its first try.
   for the next pass, the region does not rest`) and one ERROR when the
   fifth files it. `/health` keeps saying the writer works: it answered.
 
-#### Security
+### Security
 
 - No change to who can read or write what, and nothing new leaves the
   install: the call asked again goes to the same writer, with the same key,
   in the same region. The log lines carry ids, model names and token
   counts, never the memory's words.
 
-#### Limits
+### Limits
 
 - **The worst case costs up to fifteen times the ceiling per call.** Every
   call of the write (each 6,000-character window of the extraction, the
@@ -4827,6 +4903,9 @@ try that region again for that time.
   account and same project: nothing crosses a tenant.
 
 ## 1.0.8
+
+1.0.8 was not published in this repository: what it changed is part of
+1.0.9.
 
 ### Before and after upgrading
 

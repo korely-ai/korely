@@ -950,11 +950,10 @@
   switcher shows, and say "account". The Cloud has no Model usage page (the
   model's cost there is the service's, not the account's bill): its Plan
   page shows the calls and tokens by project (`GET /hosted/usage/projects`),
-  without a cost and without a CSV, and leaves out the review runs an
-  operator starts on the account (`manage review-subjects`,
-  `review-objects`, every call of them, judge and vectors included); `manage
-  reclassify-relations` and `review-vocabulary` count as the account's
-  vocabulary.
+  without a cost and without a CSV, and leaves out the runs an operator
+  starts on the account from the shell (`manage review-subjects`,
+  `review-objects`, `reclassify-relations`, `review-vocabulary`, every call
+  of them, judge, vocabulary and vectors included).
 - **A `GET` of `/v1` takes `run_id` without reading it on two routes.**
   Since 1.0.23 every `GET` of `/v1` answers 422 to a query parameter it
   does not take, naming each; `GET /v1/context` and `GET /v1/facts` still
