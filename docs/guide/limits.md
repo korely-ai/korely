@@ -331,6 +331,18 @@
   the judge reads them as a change. Not
   measured with a real judge: the facts of one subject now shown in place
   of the others (197 pairs on that memory) were never judged.
+- **A host pinned on OpenRouter that cannot answer stops the writes, and
+  what happens to the memory depends on OpenRouter's answer.** With
+  `OPENROUTER_PROVIDER` and `"allow_fallbacks": false`, a pinned host that
+  is down, or a name that matches no host serving the model, makes
+  OpenRouter refuse the call instead of sending it elsewhere. On a status
+  Korely reads as a refusal or a timeout (401, 402, 403, 408, 429, 502,
+  503, 504, 529) the memory goes back to the queue, and the region rests
+  when the writer fails for every memory; on any other status the memory
+  is filed as an error at once (`manage reextract` puts it back). Which
+  status OpenRouter sends in each of these cases has not been measured. The pin also goes with every model behind
+  OpenRouter: a model the pinned host does not serve is refused on every
+  write.
 - **The automatic alias review sends your text to two other companies, and
   is off.** The review above was measured with the model Jev of TypeSafe AI,
   reached through OpenRouter and its decisions API. It is off: `manage

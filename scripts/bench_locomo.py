@@ -839,6 +839,12 @@ class Endpoint:
                                                   "max_tokens": max_tokens, "temperature": 0.0})
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
+        # BENCH_OPENROUTER_PROVIDER: OpenRouter's `provider` object, in JSON,
+        # for the reader and the judge, so that every arm of a comparison is
+        # read and judged by the same host (8 Dec 2026). Unset: OpenRouter picks.
+        route = os.environ.get("BENCH_OPENROUTER_PROVIDER", "").strip()
+        if route and served_by(self.base_url, "openrouter.ai"):
+            payload["provider"] = json.loads(route)
         url = self.base_url.rstrip("/") + "/chat/completions"
         headers = {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}
         try:

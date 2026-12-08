@@ -198,8 +198,13 @@ def test_surface_stays_small():
     # `manage review-subjects` (memory_core 6.20.0, off by default), the one
     # door to a model that is not a writer (core/llm.DecisionsProvider); the
     # model itself is a constant, the one measured.
+    # 42 on 2026-12-08: OPENROUTER_PROVIDER and OPENROUTER_REASONING, both
+    # unset by default, for the founder's decision of that day (the Global
+    # writer on DeepSeek V4.1 Flash through OpenRouter, pinned to the host it
+    # was measured on): which hosts run a call and whether the model reasons
+    # are OpenRouter's own objects, one line each, read only at its address.
     n = len(AgentSettings.model_fields)
-    assert n <= 40, (
+    assert n <= 42, (
         f"{n} settings. The monolith this came from had 139 and got there one "
         f"reasonable addition at a time. If this needs to grow, decide it "
         f"deliberately and move the ceiling in the same commit."

@@ -897,6 +897,24 @@ def _openai_reasoning_fields(base: str, payload: Dict[str, Any]) -> None:
     payload["reasoning_effort"] = "low"
 
 
+def _openrouter_preferences(base: str, payload: Dict[str, Any], s: Any) -> bool:
+    """OPENROUTER_PROVIDER and OPENROUTER_REASONING (config.py) into the
+    payload, when the door is OpenRouter's and they are set: `provider` as
+    written, `reasoning` for a model that is not a gpt-oss (its floor stays
+    `_least_reasoning`'s). Whether a host preference was sent: then the host
+    that answered is logged. Any other host: nothing, False."""
+    if not _served_by(base, "openrouter.ai"):
+        return False
+    provider = getattr(s, "openrouter_provider", None)
+    reasoning = getattr(s, "openrouter_reasoning", None)
+    if reasoning and not gpt_oss_family(payload["model"]):
+        payload["reasoning"] = json.loads(reasoning)
+    if provider:
+        payload["provider"] = json.loads(provider)
+        return True
+    return False
+
+
 def provider_request(url: str, *, credentials: Dict[str, str], data: Optional[bytes] = None,
                      method: str = "POST",
                      headers: Optional[Dict[str, str]] = None) -> urllib.request.Request:
@@ -960,6 +978,7 @@ class MistralProvider:
             payload["response_format"] = {"type": "json_object"}
         payload.update(_least_reasoning(self._base, payload["model"]))
         _openai_reasoning_fields(self._base, payload)
+        routed = _openrouter_preferences(self._base, payload, s)
         _before_the_call(self.vendor, payload["model"], self.region)
 
         req = provider_request(
@@ -981,6 +1000,11 @@ class MistralProvider:
             _failed(e, region=self.region, writer=self.writer)
             raise
         _record(True, region=self.region, writer=self.writer)
+        if routed:
+            # Which host OpenRouter sent the call to (its `provider` field):
+            # the name of a company, never a word of the call.
+            logger.info("[llm] OpenRouter host for %s: %s", payload["model"],
+                        str(body.get("provider") or "not said")[:60])
         usage = body.get("usage") or {}
         prompt = usage.get("prompt_tokens", 0) or 0
         completion = usage.get("completion_tokens", 0) or 0

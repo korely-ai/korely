@@ -65,7 +65,7 @@ umask 077
 # and RELEASE_SHA256 at the tag (scripts/release.sh), and
 # scripts/check_the_version.py holds both: the copy on main, which is what the
 # line above downloads, installs the newest release.
-THIS_RELEASE="1.0.44"
+THIS_RELEASE="1.0.45"
 MIN_RELEASE="1.0.9"
 # The files downloaded, and their sha256 at THIS_RELEASE's tag, one
 # `sha256  path` a line. Empty in a checkout between the first release of
@@ -75,7 +75,7 @@ RELEASE_FILES="docker-compose.yml docker-compose.image.yml .env.example deploy/C
 RELEASE_SHA256="
 a360e63b09847df0e08e2ee71151452656cac7d95727d4ad20ebf09af343f9ea  docker-compose.yml
 9086424ae88eef613af2da364e30d7c4831ef7b87db25283889e20fc7dc39cbc  docker-compose.image.yml
-c591ca06e29d0789195311cd71ef41ff0fc4839f989704fda9c05b4675c179dd  .env.example
+2cb2b592213ebfa28516cba50f25e7503108585600ec60260dfd59b2e57157aa  .env.example
 f0574562b904f37c360c0f57b16a4038299d5e6fcc66ec7bd0e90b27d01f060b  deploy/Caddyfile
 ffb3d6ed7f6edb0fd86bf3b8e4375dc63c45cdb35a382f2cbae45f10458050c7  deploy/backup.sh
 839a88afc2aaef3d334c5f92b46c6aaeb4f5286e631e6750c39b12687eca711e  deploy/restore.sh
@@ -84,7 +84,7 @@ ffb3d6ed7f6edb0fd86bf3b8e4375dc63c45cdb35a382f2cbae45f10458050c7  deploy/backup.
 # stamped after that by `scripts/stamp_installer.py digest` (the last step
 # release.sh prints). Until then the image is pulled by its tag, with a
 # warning.
-THIS_IMAGE_DIGEST="sha256:78c940df099f459a6a1f06e1070b1dc51e0cabd5f6e287c8dc8909540f6a8044"
+THIS_IMAGE_DIGEST=""
 
 # The public repository, owner/name, the one name the three addresses below
 # are made of. The image is the one its CI pushes, ghcr.io/<owner>/<repository>

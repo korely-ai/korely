@@ -641,6 +641,25 @@ class TestTheJudge:
         reply = judge.ask([{"role": "user", "content": "x"}], max_tokens=4096, json_mode=True)
         assert reply.text == '{"label": "CORRECT"}' and tries == [True, False]
 
+    @pytest.mark.parametrize("base, sent", [("https://openrouter.ai/api/v1", True),
+                                            ("https://judge.test/v1", False)])
+    def test_a_host_preference_goes_to_openrouter_only(self, bench, monkeypatch, base, sent):
+        """BENCH_OPENROUTER_PROVIDER (8 Dec 2026): the same host reads and
+        judges every arm of a comparison; any other endpoint gets nothing."""
+        route = '{"only":["deepinfra/bf16"],"allow_fallbacks":false}'
+        monkeypatch.setenv("BENCH_OPENROUTER_PROVIDER", route)
+        world = FakeWorld(judge=lambda prompt: '{"label": "CORRECT"}')
+        bodies = []
+        world.chat_hook = lambda who, body: bodies.append(body)
+
+        def transport(method, url, headers, body, timeout):   # any host answers as the judge
+            return world(method, "https://judge.test/v1/chat/completions", headers, body, timeout)
+
+        judge = bench.Endpoint(base, "gpt-oss-120b", "k" * 8, transport=transport, sleep=no_sleep)
+        judge.ask([{"role": "user", "content": "x"}], max_tokens=64)
+        assert (bodies[-1].get("provider") == json.loads(route)) is sent
+        assert sent or "provider" not in bodies[-1]
+
     def test_the_run_sends_it_as_mem0_does(self, bench, data_file, tmp_path):
         world = FakeWorld()
         run_bench(bench, data_file, tmp_path / "r.jsonl", world, "--run")

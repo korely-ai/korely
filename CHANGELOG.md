@@ -6,13 +6,38 @@ and what the store will answer differently.
 
 Korely Agent's public history starts at 1.0.2; the releases before it were private.
 
+## 1.0.45
+
+### Before and after upgrading
+
+- **Before: nothing to do.** Two settings are new, both unset by default, and an install that does not
+  set them sends and answers exactly as 1.0.44: `OPENROUTER_PROVIDER`
+  (OpenRouter's `provider` object in JSON: which hosts may run the writer's
+  calls) and `OPENROUTER_REASONING` (OpenRouter's `reasoning` object, for a
+  model that is not a gpt-oss). They are read only when the writer's address
+  is OpenRouter's, from `.env` or from the Models page; any other host gets
+  neither. A line that is not a JSON object, or a `provider` object without
+  `allow_fallbacks` as a JSON boolean, stops the service at start, with the
+  name of the setting: OpenRouter's own default is `true`, so a pinned host
+  that is down would otherwise hand the writes to another host.
+- **After: each call to OpenRouter with `OPENROUTER_PROVIDER` set logs, at
+  INFO, the name of the host that answered** (`[llm] OpenRouter host for
+  <model>: <host>`), never a word of the call. The object is sent as written:
+  `allow_fallbacks` stays what you wrote. See [install](docs/guide/install.md)
+  and [limits](docs/guide/limits.md) (a pinned host that cannot answer stops
+  the writes).
+- No migration, no change to the API's answers.
+
+### Security
+
+- Who can read or write what does not change. With `OPENROUTER_PROVIDER`
+  set, the memories' text goes only to the hosts it allows
+  (`"allow_fallbacks": false`); unset, OpenRouter picks the host as before.
+
 ## 1.0.44
 
 On an install of one's own nothing changes but the README: every other change
 of this release is the Cloud's, below.
-
-1.0.43 and 1.0.42 were not published in this repository: what they changed
-is part of this release, in the sections that end this entry, newest first.
 
 ### Before and after upgrading
 
@@ -38,23 +63,23 @@ is part of this release, in the sections that end this entry, newest first.
   longer on the README (the files stay in `docs/assets`). The README also
   carries the badge of the MCP server's Glama listing.
 
-### What 1.0.43 brought
+## 1.0.43
 
 On an install of one's own nothing changes: every change of this release is
 the Cloud's, below.
 
-#### Before and after upgrading
+### Before and after upgrading
 
 - **Before and after: nothing to do on an install of one's own.** No answer
   of its API changes, no setting is new there, and no migration of its own
   tables runs.
 
-#### Security
+### Security
 
 - Who can read or write what does not change on an install of one's own:
   no code it runs changes.
 
-### What 1.0.42 brought
+## 1.0.42
 
 The operator's vocabulary runs from the shell (`manage reclassify-relations`
 and `review-vocabulary`) are recorded under the stage `operator`, as the
@@ -64,7 +89,7 @@ only once the budget is spent, the links of the account emails can open
 a page of the dashboard, and the Cloud sends those emails itself, in
 Korely's words.
 
-#### Before and after upgrading
+### Before and after upgrading
 
 - **After: `manage reclassify-relations` and `manage review-vocabulary`
   record their model calls under the stage `operator`**, as `review-subjects`
@@ -79,7 +104,7 @@ Korely's words.
   the public repository and that its changes are part of 1.0.9.** No answer
   of the API changes; nothing to do.
 
-#### Security
+### Security
 
 - Who can read or write what does not change. The two commands still run
   only from the operator's shell, on the accounts named; only the stage

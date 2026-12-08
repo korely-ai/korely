@@ -2,7 +2,7 @@
 name = "korely-agent"
 # Kept in step with the VERSION file by scripts/check_the_version.py, which
 # `make test` runs: two places that can disagree are one place that lies.
-version = "1.0.44"
+version = "1.0.45"
 description = "Memory for AI agents that knows what was true when. Self-hosted, Postgres-only."
 readme = "README.md"
 requires-python = ">=3.11"

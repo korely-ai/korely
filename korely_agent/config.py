@@ -15,7 +15,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Literal, Optional, get_args
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, ValidationInfo, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # The address of the API on the machine that runs it: the port the image's
@@ -137,6 +137,22 @@ class AgentSettings(BaseSettings):
     # with (core/llm.DECISIONS_MODEL), not a setting: another one is a new
     # measurement. LLM_RATES must price it, or the command refuses to count.
     openrouter_api_key: Optional[str] = None
+    # When the writer's door (MISTRAL_API_BASE) is OpenRouter: which hosts may
+    # answer, as OpenRouter's own `provider` object, in JSON, sent unchanged
+    # with every write call (openrouter.ai/docs, "Provider Routing": `order`,
+    # `only`, `allow_fallbacks`, `quantizations`, `data_collection`). Unset,
+    # nothing is sent and OpenRouter picks the host, by price first, often a
+    # 4-bit one. E.g. OPENROUTER_PROVIDER='{"only":["deepinfra/bf16"],
+    # "allow_fallbacks":false,"data_collection":"deny"}'. Ignored by any other host.
+    # It must say `allow_fallbacks`, true or false (`_a_json_object`):
+    # OpenRouter's default is true, so an object without it would let a host
+    # that is down, or a name that matches no host, send the writes to some
+    # other host with nothing to show for it but the log line of each call.
+    openrouter_provider: Optional[str] = None
+    # Same door: OpenRouter's `reasoning` object, in JSON, for a model that is
+    # not a gpt-oss (whose floor, effort "low", stays as it is), e.g.
+    # '{"enabled":false}' to keep a hybrid model from thinking. Unset, nothing.
+    openrouter_reasoning: Optional[str] = None
 
     embedding_model: str = "gemini-embedding-2-preview"
 
@@ -174,6 +190,33 @@ class AgentSettings(BaseSettings):
                 "Unset VOCABULARY_MODEL (the vocabulary then follows "
                 "MISTRAL_EXTRACTION_MODEL) or name a model that host serves.")
         return self
+
+    @field_validator("openrouter_provider", "openrouter_reasoning")
+    @classmethod
+    def _a_json_object(cls, v: Optional[str], info: ValidationInfo) -> Optional[str]:
+        """A JSON object or nothing: a line that does not read stops the start,
+        never a write that would go to whatever host is cheapest. The provider
+        object also says `allow_fallbacks` as a JSON boolean, sent as given:
+        left out it is OpenRouter's true, and a string ("false") is not a
+        boolean OpenRouter is bound to read as false."""
+        if v is None or not v.strip():
+            return None
+        import json
+
+        name = info.field_name.upper()
+        try:
+            found = json.loads(v)
+        except ValueError:
+            found = None
+        if not isinstance(found, dict):
+            raise ValueError(f"{name} takes a JSON object")
+        if info.field_name == "openrouter_provider" and \
+                not isinstance(found.get("allow_fallbacks"), bool):
+            raise ValueError(
+                f"{name} must say \"allow_fallbacks\": false (only the hosts it names "
+                "answer) or true (OpenRouter may send a write to another host): left out, "
+                "OpenRouter takes true")
+        return v
 
     @field_validator("korely_mode")
     @classmethod

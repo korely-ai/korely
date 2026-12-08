@@ -339,6 +339,20 @@ project that never chose one writes in: the region of the writer in force,
 the provider saved last on the screen, else the one `.env` sets (`null` if
 neither, or if `.env` points to an address no known provider uses).
 
+With OpenRouter as the door (`MISTRAL_API_BASE=https://openrouter.ai/api/v1`,
+or OpenRouter chosen on the Models page), OpenRouter picks the company that
+runs each call, cheapest first, unless told. `OPENROUTER_PROVIDER` tells it:
+OpenRouter's `provider` object in JSON, sent as written with every call of the
+writer, for example
+`{"order":["deepinfra/fp8"],"only":["deepinfra/fp8"],"allow_fallbacks":false,"data_collection":"deny"}`
+for one host, no other host when that one fails, and no host that keeps the
+prompts. It must say `allow_fallbacks`, `true` or `false`: without it, or with
+a line that is not a JSON object, the service does not start.
+`OPENROUTER_REASONING` is OpenRouter's `reasoning` object, for example
+`{"enabled":false}`, sent with every call of a model that is not a gpt-oss.
+Both go with every model behind OpenRouter, so change them with the model.
+Each call logs, at INFO, the name of the host that answered.
+
 The vectors are a separate choice, `EMBEDDING_PROVIDER` in `.env`:
 
 - `local`, the default since 0.1.19, computes them on this machine with
